@@ -431,7 +431,7 @@ export default function HomePage() {
             {[
               { icon: '💳', label: 'CIB' },
               { icon: '🏦', label: 'Edahabia' },
-              { icon: '⚡', label: 'Chargily Pay' },
+              { icon: '🏛️', label: 'Virement' },
             ].map((p, i) => (
               <React.Fragment key={p.label}>
                 <div
@@ -457,7 +457,7 @@ export default function HomePage() {
 
         <div className="text-center mt-6">
           <Link
-            href="/pricing"
+            href="/tarifs"
             className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
             style={{ color: '#A855F7' }}
             onMouseEnter={(e) => (e.currentTarget.style.color = '#c084fc')}
@@ -526,7 +526,7 @@ export default function HomePage() {
                 {t('cta_primary')}
               </Link>
               <Link
-                href="/pricing"
+                href="/tarifs"
                 className="inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-sm font-medium transition-all hover:scale-[1.02]"
                 style={{
                   border: '1px solid rgba(124,58,237,0.18)',
@@ -559,7 +559,7 @@ export default function HomePage() {
             </Link>
 
             <div className="flex items-center gap-6 text-xs" style={{ color: 'var(--text-muted)' }}>
-              <Link href="/pricing"               className="hover:text-white transition-colors">{t('footer_prices')}</Link>
+              <Link href="/tarifs"               className="hover:text-white transition-colors">{t('footer_prices')}</Link>
               <Link href="/modeles"               className="hover:text-white transition-colors">{t('footer_models')}</Link>
               <Link href="/legal/cgu"             className="hover:text-white transition-colors">{t('footer_cgu')}</Link>
               <Link href="/legal/confidentialite" className="hover:text-white transition-colors">{t('footer_privacy')}</Link>

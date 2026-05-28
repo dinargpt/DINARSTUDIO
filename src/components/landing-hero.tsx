@@ -211,7 +211,7 @@ export function LandingHero() {
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
-            href="/pricing"
+            href="/tarifs"
             className="inline-flex items-center gap-2 rounded-xl px-8 py-4 text-base font-medium transition-all hover:scale-[1.02]"
             style={{ border: '1px solid rgba(168,85,247,0.22)', background: 'rgba(168,85,247,0.06)', color: 'var(--text-dim)', backdropFilter: 'blur(8px)' }}
             onMouseEnter={e => { e.currentTarget.style.background = 'rgba(168,85,247,0.13)'; e.currentTarget.style.borderColor = 'rgba(168,85,247,0.4)'; e.currentTarget.style.color = 'var(--text)'; }}
