@@ -5,7 +5,7 @@ import { PLANS_V2, VIDEO_COSTS_PER_SECOND, PHOTO_COSTS } from '@/config/credit-c
 import { cn } from '@/lib/utils';
 
 // Replace with real WhatsApp number when ready
-const WHATSAPP_NUMBER = '213XXXXXXXXX';
+const WHATSAPP_NUMBER = '213770566670';
 
 function buildWhatsAppUrl(planName: string, credits: number, price: number): string {
   const msg = encodeURIComponent(
