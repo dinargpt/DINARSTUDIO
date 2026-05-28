@@ -1,0 +1,57 @@
+La barre de navigation du site est trop vide (juste Tarifs + Studio).
+Pour un site de génération vidéo IA, on doit montrer la richesse 
+de l'outil. Refais la nav comme Runway/Pika/Higgsfield.
+
+NOUVELLE STRUCTURE DE NAV (gauche → droite) :
+
+[Logo DinarStudio]   Studio | Modèles ▼ | Galerie | Tarifs | Guides
+                                                    [Connexion] [Commencer]
+
+DÉTAILS :
+
+1. "Modèles ▼" = MENU DÉROULANT (dropdown au hover)
+   Liste des modèles IA disponibles sur fal.ai :
+   - 🎬 Kling 3.0          (badge "Premium")
+   - ✨ Veo 3              (Google)
+   - 🌊 Seedance 1.5 Pro
+   - 🚀 Sora 2             (OpenAI)
+   - 🎭 Wan 2.5
+   - ⚡ Grok Imagine
+   - Lien en bas : "Voir tous les modèles →"
+   
+   Style dropdown :
+   - Glassmorphism (rgba(20,15,35,0.95) + backdrop-blur)
+   - Border violet subtil
+   - Icône emoji ou SVG par modèle
+   - Description courte au hover de chaque ligne
+   - Animation slide-down fluide
+
+2. "Galerie" = lien vers /galerie
+   - Page avec grid de vidéos générées par les utilisateurs
+   - (Pour l'instant juste créer le lien, page à faire après)
+
+3. "Guides" = lien vers /guides
+   - Articles sur comment bien prompter
+   - (Pour l'instant juste créer le lien)
+
+4. GARDE Studio et Tarifs comme avant
+
+5. RESPONSIVE MOBILE :
+   - Sur mobile : menu hamburger qui ouvre une drawer
+   - Tous les liens dedans + sous-menu Modèles accordéon
+
+6. BADGE "BETA" ou "NOUVEAU" 
+   - Petit badge violet pulsant à côté de "Modèles"
+   - Pour montrer que c'est actif/en évolution
+
+RÈGLES STRICTES :
+- NE TOUCHE PAS au reste du site, UNIQUEMENT le composant Navbar
+- Garde "use client" si présent
+- Garde les routes existantes (Tarifs, Studio fonctionnent déjà)
+- Crée juste les LIENS vers /galerie, /guides, /modeles 
+  (pages vides pour l'instant, on les remplira après)
+- Commit Git avant : "Refonte navbar avec modèles IA"
+- Montre-moi le code de la nouvelle navbar AVANT de l'appliquer
+
+Liste-moi d'abord le composant navbar actuel pour qu'on parte 
+de la bonne base, puis propose ta version améliorée.
