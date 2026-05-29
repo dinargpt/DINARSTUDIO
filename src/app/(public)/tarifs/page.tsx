@@ -1,7 +1,7 @@
 'use client';
 
-import { Check, Zap, MessageCircle, Sparkles, Film, Image as ImageIcon } from 'lucide-react';
-import { PLANS_V2, VIDEO_COSTS_PER_SECOND, PHOTO_COSTS } from '@/config/credit-costs';
+import { Check, Zap, MessageCircle, Sparkles, Film, Image as ImageIcon, Wand2 } from 'lucide-react';
+import { PLANS_V2, VIDEO_COSTS_PER_SECOND, PHOTO_COSTS, IMAGE_TO_IMAGE_COSTS } from '@/config/credit-costs';
 import { cn } from '@/lib/utils';
 
 // Replace with real WhatsApp number when ready
@@ -44,6 +44,16 @@ const COST_EXAMPLES = [
     icon: Sparkles,
     label: 'Photo Flux Schnell (rapide)',
     credits: PHOTO_COSTS['flux-schnell'],
+  },
+  {
+    icon: Wand2,
+    label: 'Image-to-image Flux Dev',
+    credits: IMAGE_TO_IMAGE_COSTS['flux-dev'],
+  },
+  {
+    icon: Wand2,
+    label: 'Image-to-image Flux Pro',
+    credits: IMAGE_TO_IMAGE_COSTS['flux-pro'],
   },
 ];
 
