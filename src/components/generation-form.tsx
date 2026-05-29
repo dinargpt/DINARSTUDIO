@@ -10,7 +10,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { STYLES, DURATIONS, QUALITIES, FORMATS, getCreditCost } from '@/lib/constants';
+import { STYLES, DURATIONS, QUALITIES, FORMATS } from '@/lib/constants';
+import { getCreditCostVideo } from '@/config/credit-costs';
 import { cn } from '@/lib/utils';
 import toast from 'react-hot-toast';
 import type { Generation } from '@/types';
@@ -45,7 +46,7 @@ export function GenerationForm({ onGenerationStart, initialPrompt = '' }: Genera
   const [format,   setFormat]   = useState<'9:16' | '16:9' | '1:1'>('9:16');
   const [loading,  setLoading]  = useState(false);
 
-  const creditCost = getCreditCost(quality, duration);
+  const creditCost = getCreditCostVideo(quality, duration);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
