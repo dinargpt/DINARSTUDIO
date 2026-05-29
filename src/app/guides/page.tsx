@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { PublicHeader } from '@/components/public-header';
-import { BookOpen, Clock, ArrowRight, Zap, Lightbulb, Video, Share2, Layers, Briefcase, MessageCircle } from 'lucide-react';
+import { BookOpen, Clock, ArrowRight, Zap, Lightbulb, Video, Share2, Layers, Briefcase, MessageCircle, ImageIcon, Wand2 } from 'lucide-react';
 
 const GUIDES = [
   {
@@ -42,6 +42,15 @@ const GUIDES = [
     tips: ['Sauvegardez vos prompts gagnants', 'Variez les styles par projet', 'Combinez préset + prompt custom'],
   },
   {
+    icon: ImageIcon,
+    title: 'Générer des photos IA avec Flux',
+    desc: 'Flux Schnell, Dev, Pro et Ultra : choisir le bon modèle selon votre usage e-commerce, portrait ou créatif.',
+    time: '4 min',
+    badge: 'Photo',
+    badgeColor: '#E879F9',
+    tips: ['Flux Dev pour le meilleur rapport qualité/prix', 'Flux Pro pour le photoréalisme', 'Image-to-image pour retoucher une photo'],
+  },
+  {
     icon: Briefcase,
     title: 'Workflows pro pour agences',
     desc: 'Batch, templates, organisation de projets. Maximisez votre productivité avec DinarStudio.',
@@ -54,28 +63,40 @@ const GUIDES = [
 
 const PROMPT_EXAMPLES = [
   {
-    label: 'Publicité produit',
+    label: 'Vidéo — Pub produit',
+    type: 'video',
     prompt: 'Parfum de luxe sur fond satin noir, éclairage studio cinématique, reflets dorés, slow motion élégant',
-    category: 'pub',
     color: '#fbbf24',
   },
   {
-    label: 'Lifestyle Algérie',
+    label: 'Vidéo — Lifestyle Algérie',
+    type: 'video',
     prompt: 'Vue aérienne d\'Alger au coucher du soleil, lumière dorée sur la baie, cinématique et poétique',
-    category: 'lifestyle',
     color: '#A855F7',
   },
   {
-    label: 'E-commerce mode',
-    prompt: 'Modèle portant une robe traditionnelle modernisée, couleurs vives, défilé élégant, studio épuré',
-    category: 'mode',
+    label: 'Photo — E-commerce',
+    type: 'photo',
+    prompt: 'Sac à main en cuir marron sur fond blanc épuré, éclairage studio professionnel, rendu photoréaliste, packshot commercial',
     color: '#E879F9',
   },
   {
-    label: 'Food & Restaurant',
+    label: 'Photo — Portrait IA',
+    type: 'photo',
+    prompt: 'Portrait professionnel femme algérienne, éclairage naturel doux, fond flou élégant, qualité LinkedIn, photoréaliste',
+    color: '#67e8f9',
+  },
+  {
+    label: 'Vidéo — Food',
+    type: 'video',
     prompt: 'Plat de couscous royal fumant, éclairage chaud et appétissant, slow motion de la vapeur, ambiance restaurant',
-    category: 'food',
     color: '#34d399',
+  },
+  {
+    label: 'Photo — Produit beauté',
+    type: 'photo',
+    prompt: 'Flacon de crème cosmétique sur marbre blanc, fleurs de jasmin autour, lumière dorée, photographie de luxe',
+    color: '#818CF8',
   },
 ];
 
@@ -102,22 +123,27 @@ export default function GuidesPage() {
             <h1 style={{ fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: 700, color: '#f0f0ff', letterSpacing: '-0.03em', lineHeight: 1.15, marginBottom: 20 }}>
               Maîtrisez la{' '}
               <span style={{ background: 'linear-gradient(135deg, #A855F7 0%, #E879F9 50%, #C084FC 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                génération vidéo IA
+                création vidéo & photo IA
               </span>
             </h1>
-            <p style={{ fontSize: 16, color: 'rgba(240,240,255,0.45)', maxWidth: 480, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Guides pratiques pour créer des vidéos professionnelles avec DinarStudio.
+            <p style={{ fontSize: 16, color: 'rgba(240,240,255,0.45)', maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
+              Guides pratiques pour créer des vidéos et photos professionnelles avec DinarStudio.
               Du prompt à la publication en quelques minutes.
             </p>
 
-            <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/app/generate" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 24px', borderRadius: 12, background: 'linear-gradient(135deg,#7C3AED,#A855F7)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', boxShadow: '0 0 28px rgba(124,58,237,0.4)' }}>
-                <Zap style={{ width: 15, height: 15 }} fill="currentColor" />
-                Commencer à créer
-              </Link>
-              <Link href="/tarifs" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 24px', borderRadius: 12, background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.2)', color: 'rgba(240,240,255,0.65)', fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>
-                Voir les tarifs
-                <ArrowRight style={{ width: 14, height: 14 }} />
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+              <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+                <Link href="/signup" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 24px', borderRadius: 12, background: 'linear-gradient(135deg,#7C3AED,#A855F7)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', boxShadow: '0 0 28px rgba(124,58,237,0.4)' }}>
+                  <Zap style={{ width: 15, height: 15 }} fill="currentColor" />
+                  Générer une vidéo
+                </Link>
+                <Link href="/signup?redirect=photo" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 24px', borderRadius: 12, background: 'linear-gradient(135deg,#E879F9,#C084FC)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', boxShadow: '0 0 24px rgba(232,121,249,0.35)' }}>
+                  <Wand2 style={{ width: 15, height: 15 }} />
+                  Générer une photo
+                </Link>
+              </div>
+              <Link href="/tarifs" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'rgba(240,240,255,0.35)', textDecoration: 'none' }}>
+                Voir les tarifs <ArrowRight style={{ width: 13, height: 13 }} />
               </Link>
             </div>
           </div>
@@ -127,10 +153,10 @@ export default function GuidesPage() {
         <div style={{ borderTop: '1px solid rgba(168,85,247,0.08)', borderBottom: '1px solid rgba(168,85,247,0.08)', background: 'rgba(168,85,247,0.03)', marginBottom: 72 }}>
           <div style={{ maxWidth: 700, margin: '0 auto', padding: '0 24px', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)' }}>
             {[
-              { value: '5',     label: 'Guides disponibles', color: '#A855F7' },
-              { value: '< 7min', label: 'Lecture max',       color: '#E879F9' },
-              { value: '4',     label: 'Exemples de prompts', color: '#818CF8' },
-              { value: '100%',  label: 'Gratuit',            color: '#34d399' },
+              { value: '6',     label: 'Guides disponibles',  color: '#A855F7' },
+              { value: '< 7min', label: 'Lecture max',        color: '#E879F9' },
+              { value: '6',     label: 'Exemples de prompts', color: '#818CF8' },
+              { value: '100%',  label: 'Gratuit',             color: '#34d399' },
             ].map(s => (
               <div key={s.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '20px 8px', textAlign: 'center', gap: 4 }}>
                 <span style={{ fontSize: 18, fontWeight: 800, color: s.color, fontVariantNumeric: 'tabular-nums' }}>{s.value}</span>
@@ -213,34 +239,29 @@ export default function GuidesPage() {
 
           {/* ── Prompt examples ── */}
           <div style={{ marginBottom: 72 }}>
-            <h2 style={{ fontSize: 18, fontWeight: 700, color: '#f0f0ff', letterSpacing: '-0.02em', marginBottom: 6 }}>Exemples de prompts</h2>
+            <h2 style={{ fontSize: 18, fontWeight: 700, color: '#f0f0ff', letterSpacing: '-0.02em', marginBottom: 6 }}>Exemples de prompts — Vidéo & Photo</h2>
             <p style={{ fontSize: 13, color: 'rgba(240,240,255,0.3)', marginBottom: 28 }}>Copiez-les directement dans le studio pour tester</p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 14 }}>
               {PROMPT_EXAMPLES.map((ex) => (
                 <div
                   key={ex.label}
-                  style={{
-                    borderRadius: 16, padding: '18px 20px',
-                    background: 'rgba(14,14,20,0.8)',
-                    border: '1px solid rgba(124,58,237,0.1)',
-                    transition: 'border-color 0.2s, box-shadow 0.2s',
-                  }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLDivElement).style.borderColor = `${ex.color}44`;
-                    (e.currentTarget as HTMLDivElement).style.boxShadow = `0 0 24px ${ex.color}0d`;
-                  }}
-                  onMouseLeave={e => {
-                    (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(124,58,237,0.1)';
-                    (e.currentTarget as HTMLDivElement).style.boxShadow = '';
-                  }}
+                  style={{ borderRadius: 16, padding: '18px 20px', background: 'rgba(14,14,20,0.8)', border: '1px solid rgba(124,58,237,0.1)', transition: 'border-color 0.2s, box-shadow 0.2s' }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = `${ex.color}44`; (e.currentTarget as HTMLDivElement).style.boxShadow = `0 0 24px ${ex.color}0d`; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(124,58,237,0.1)'; (e.currentTarget as HTMLDivElement).style.boxShadow = ''; }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                    <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 9px', borderRadius: 99, background: `${ex.color}1a`, color: ex.color, border: `1px solid ${ex.color}33`, textTransform: 'uppercase', letterSpacing: '0.07em' }}>
-                      {ex.label}
-                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      {ex.type === 'video'
+                        ? <Video style={{ width: 10, height: 10, color: ex.color }} />
+                        : <ImageIcon style={{ width: 10, height: 10, color: ex.color }} />
+                      }
+                      <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 9px', borderRadius: 99, background: `${ex.color}1a`, color: ex.color, border: `1px solid ${ex.color}33`, textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+                        {ex.label}
+                      </span>
+                    </div>
                     <Link
-                      href={`/app/generate?prompt=${encodeURIComponent(ex.prompt)}`}
+                      href={ex.type === 'photo' ? `/app/generate?tab=image&prompt=${encodeURIComponent(ex.prompt)}` : `/app/generate?prompt=${encodeURIComponent(ex.prompt)}`}
                       style={{ fontSize: 11, fontWeight: 600, color: '#A855F7', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 4 }}
                     >
                       Utiliser
@@ -274,13 +295,19 @@ export default function GuidesPage() {
               <p style={{ fontSize: 14, color: 'rgba(240,240,255,0.4)', marginBottom: 28, lineHeight: 1.7 }}>
                 Paiement en DZD · Pas d&apos;abonnement · Activation par WhatsApp sous 24h
               </p>
-              <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-                <Link href="/signup" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 28px', borderRadius: 12, background: 'linear-gradient(135deg,#7C3AED,#A855F7)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', boxShadow: '0 0 28px rgba(124,58,237,0.4)' }}>
-                  <Zap style={{ width: 15, height: 15 }} fill="currentColor" />
-                  Commencer gratuitement
-                </Link>
-                <Link href="/tarifs" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 24px', borderRadius: 12, background: 'rgba(124,58,237,0.06)', border: '1px solid rgba(124,58,237,0.2)', color: 'rgba(240,240,255,0.6)', fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>
-                  <MessageCircle style={{ width: 15, height: 15 }} />
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+                <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+                  <Link href="/signup" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 28px', borderRadius: 12, background: 'linear-gradient(135deg,#7C3AED,#A855F7)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', boxShadow: '0 0 28px rgba(124,58,237,0.4)' }}>
+                    <Zap style={{ width: 15, height: 15 }} fill="currentColor" />
+                    Générer une vidéo
+                  </Link>
+                  <Link href="/signup?redirect=photo" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '13px 28px', borderRadius: 12, background: 'linear-gradient(135deg,#E879F9,#C084FC)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', boxShadow: '0 0 24px rgba(232,121,249,0.35)' }}>
+                    <Wand2 style={{ width: 15, height: 15 }} />
+                    Générer une photo
+                  </Link>
+                </div>
+                <Link href="/tarifs" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'rgba(240,240,255,0.35)', textDecoration: 'none' }}>
+                  <MessageCircle style={{ width: 13, height: 13 }} />
                   Voir les packs
                 </Link>
               </div>
