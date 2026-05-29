@@ -24,7 +24,8 @@ const AI_MODELS = [
 const NAV_LEFT_CONFIG: Array<{ href: string; key: Translation }> = [
   { href: '/app/generate', key: 'nav_studio'  },
   { href: '/galerie',      key: 'nav_gallery' },
-  { href: '/tarifs',        key: 'nav_pricing' },
+  { href: '/photo',        key: 'nav_photo'   },
+  { href: '/tarifs',       key: 'nav_pricing' },
   { href: '/guides',       key: 'nav_guides'  },
 ];
 
