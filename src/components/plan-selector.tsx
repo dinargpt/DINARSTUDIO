@@ -1,7 +1,7 @@
 ﻿'use client';
 
 import { useState } from 'react';
-import { PLANS } from '@/lib/constants';
+import { PLANS_V2 } from '@/config/credit-costs';
 import { cn } from '@/lib/utils';
 import { Check, Star, Loader2, Zap, Mail, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -118,7 +118,7 @@ export function PlanSelector() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {PLANS.map((plan) => (
+        {PLANS_V2.map((plan) => (
           <button
             key={plan.id}
             onClick={() => setSelected(plan.id)}
@@ -145,7 +145,7 @@ export function PlanSelector() {
                   <span className="text-2xl font-bold text-[var(--text)]">
                     {plan.price.toLocaleString('fr-DZ')}
                   </span>
-                  <span className="text-sm text-[var(--text-muted)]">DZD/mois</span>
+                  <span className="text-sm text-[var(--text-muted)]"> DZD</span>
                 </div>
               </div>
               <div className={cn(
@@ -163,15 +163,15 @@ export function PlanSelector() {
             <div className="flex items-center gap-2 mb-4">
               <div className="inline-flex items-center gap-1 rounded-full bg-[#7C3AED]/10 border border-[#7C3AED]/20 px-3 py-1">
                 <Zap className="w-3 h-3 text-[#7C3AED]" fill="#7C3AED" />
-                <span className="text-sm font-semibold text-[#7C3AED]">{plan.credits} crédits</span>
+                <span className="text-sm font-semibold text-[#7C3AED]">{plan.credits.toLocaleString('fr-FR')} crédits</span>
               </div>
             </div>
 
             <ul className="space-y-2">
-              {plan.features.slice(0, 3).map((feature) => (
-                <li key={feature} className="flex items-start gap-2">
+              {plan.highlights.slice(0, 3).map((highlight) => (
+                <li key={highlight} className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-[#7C3AED] mt-0.5 shrink-0" />
-                  <span className="text-sm text-[var(--text-dim)]">{feature}</span>
+                  <span className="text-sm text-[var(--text-dim)]">{highlight}</span>
                 </li>
               ))}
             </ul>
@@ -198,12 +198,12 @@ export function PlanSelector() {
           ) : (
             <>
               <Zap className="w-5 h-5" fill="currentColor" />
-              Activer le plan {PLANS.find(p => p.id === selected)?.name}
+              Activer le plan {PLANS_V2.find(p => p.id === selected)?.name}
             </>
           )}
         </button>
         <p className="text-xs text-[var(--text-muted)] text-center">
-          Paiement via CIB, Edahabia ou Chargily Pay — notre équipe vous contacte sous 24h
+          Paiement par virement CIB / Edahabia — notre équipe vous contacte via WhatsApp sous 24h
         </p>
       </div>
     </div>

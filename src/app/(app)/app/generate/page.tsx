@@ -12,7 +12,8 @@ import {
   CheckCircle2, XCircle, ChevronRight, ChevronLeft,
   ImageIcon, Minus, Plus,
 } from 'lucide-react';
-import { STYLES, DURATIONS, QUALITIES, FORMATS, getCreditCost, PLANS, IMAGE_TO_VIDEO_MULTIPLIER } from '@/lib/constants';
+import { STYLES, DURATIONS, QUALITIES, FORMATS } from '@/lib/constants';
+import { getCreditCostVideo, PLANS_V2, PHOTO_COSTS, IMAGE_TO_IMAGE_COSTS } from '@/config/credit-costs';
 import { ImageUpload } from '@/components/image-upload';
 import toast from 'react-hot-toast';
 import type { Generation } from '@/types';
@@ -168,14 +169,14 @@ function StudioInner() {
     if (searchParams.get('mode') === 'product') setActiveTab('product');
   }, [searchParams]);
 
-  const creditCost   = getCreditCost(quality, duration, !!imageUrl || activeTab === 'product');
+  const creditCost   = getCreditCostVideo(quality, duration, !!imageUrl || activeTab === 'product');
   const insufficient = creditBalance !== null && creditBalance < creditCost;
 
-  const imageCreditCost   = (imageQuality === 'pro' ? 2 : 1) * imageCount;
+  const imageCreditCost   = (imageQuality === 'pro' ? PHOTO_COSTS['flux-pro'] : PHOTO_COSTS['flux-dev']) * imageCount;
   const imageInsufficient = creditBalance !== null && creditBalance < imageCreditCost;
   const canGenerateImage  = !!imagePrompt.trim() && !imageLoading && !imageInsufficient;
 
-  const i2iCreditCost   = (i2iQuality === 'pro' ? 3 : 2) * i2iCount;
+  const i2iCreditCost   = (i2iQuality === 'pro' ? IMAGE_TO_IMAGE_COSTS['flux-pro'] : IMAGE_TO_IMAGE_COSTS['flux-dev']) * i2iCount;
   const i2iInsufficient = creditBalance !== null && creditBalance < i2iCreditCost;
   const canGenerateI2i  = !!i2iImageUrl && !!i2iPrompt.trim() && !i2iLoading && !i2iInsufficient;
 
@@ -202,7 +203,7 @@ function StudioInner() {
     if (creditData)
       setCreditBalance(Math.max(0, (creditData as { amount: number }[]).reduce((s, r) => s + r.amount, 0)));
     if (subData?.[0]) {
-      const plan = PLANS.find(p => p.id === (subData[0] as { plan: string }).plan);
+      const plan = PLANS_V2.find(p => p.id === (subData[0] as { plan: string }).plan);
       if (plan) setPlanCredits(plan.credits);
     }
   }, []);
@@ -1437,7 +1438,7 @@ function StudioInner() {
               </span>
               {(!!imageUrl || activeTab === 'product') && (
                 <span style={{ fontSize: 8, color: '#f87171', background: 'rgba(239,68,68,0.1)', borderWidth: 1, borderStyle: 'solid', borderColor: 'rgba(239,68,68,0.2)', borderRadius: 3, padding: '0px 4px', marginLeft: 2 }}>
-                  ×{IMAGE_TO_VIDEO_MULTIPLIER}
+                  i2v
                 </span>
               )}
             </div>
