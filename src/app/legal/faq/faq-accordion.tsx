@@ -4,13 +4,14 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 const FAQS = [
-  { q: 'Comment fonctionnent les crédits ?',             a: 'Chaque génération vidéo consomme des crédits selon la durée et la qualité choisies. Standard 5s = 1 crédit, Pro 10s = 4 crédits. Vos crédits sont renouvelés chaque mois selon votre abonnement.' },
-  { q: 'Combien de temps prend une génération ?',        a: 'En général entre 30 et 90 secondes selon le modèle et la charge du serveur. Vous recevez une notification dès que votre vidéo est prête dans votre galerie.' },
-  { q: 'Les vidéos expirent-elles ?',                    a: 'Oui, les vidéos sont conservées 30 jours après leur génération. Nous vous recommandons de les télécharger dans les jours suivant la création.' },
-  { q: 'Puis-je utiliser les vidéos commercialement ?',  a: "Oui, vous avez tous les droits d'utilisation commerciale sur les vidéos que vous générez. Vous pouvez les publier, les vendre ou les intégrer dans des projets clients." },
-  { q: 'Quels moyens de paiement sont acceptés ?',       a: 'Nous acceptons la carte CIB, Edahabia et Chargily Pay. Tous les paiements sont traités en dinars algériens (DZD), sans conversion de devises.' },
-  { q: 'Comment annuler mon abonnement ?',               a: "Vous pouvez annuler à tout moment depuis la page Mon Compte → Abonnement. L'annulation prend effet à la fin de la période en cours. Vos crédits restants restent utilisables jusqu'à expiration." },
-  { q: 'Mon prompt est en arabe, ça marche ?',           a: "Actuellement les modèles IA donnent de meilleurs résultats avec des prompts en français ou en anglais. Nous travaillons à améliorer le support de l'arabe." },
+  { q: 'Comment fonctionnent les crédits ?',             a: 'Chaque génération consomme des crédits selon le type et la qualité. Vidéo Kling Standard 5s = 400 crédits, Kling Pro 5s = 1 000 crédits. Image Flux Dev = 20 crédits, Flux Pro = 35 crédits. Consultez la page Tarifs pour le détail complet.' },
+  { q: 'Combien de temps prend une génération ?',        a: 'Une vidéo est prête en général entre 1 et 3 minutes. Une image Flux est générée en 10 à 30 secondes. Vous êtes notifié en temps réel dès que votre création est disponible dans la galerie.' },
+  { q: 'Les vidéos et images expirent-elles ?',          a: 'Oui, les créations sont conservées 30 jours après leur génération. Nous vous recommandons de les télécharger rapidement.' },
+  { q: 'Puis-je utiliser les vidéos commercialement ?',  a: "Oui, vous avez tous les droits d'utilisation commerciale sur les vidéos et images que vous générez. Vous pouvez les publier, les vendre ou les intégrer dans des projets clients." },
+  { q: 'Comment acheter des crédits ?',                  a: 'Le paiement se fait par virement CIB ou Edahabia. Choisissez un pack sur la page Tarifs, cliquez sur « J\'ai payé » pour nous envoyer un message WhatsApp avec votre email et le plan choisi. Notre équipe active vos crédits sous 24h.' },
+  { q: 'Les crédits ont-ils une date d\'expiration ?',   a: "Non, les crédits achetés n'expirent pas. Vous les utilisez à votre rythme, sans contrainte de date." },
+  { q: 'Mon prompt est en arabe, ça marche ?',           a: "Les modèles IA donnent de meilleurs résultats avec des prompts en français ou en anglais. Vous pouvez essayer l'arabe, mais la qualité peut varier selon les modèles." },
+  { q: 'Que se passe-t-il si ma génération échoue ?',    a: "En cas d'échec technique, vos crédits sont automatiquement remboursés. Vous pouvez relancer la génération immédiatement." },
 ];
 
 export function FaqAccordion() {

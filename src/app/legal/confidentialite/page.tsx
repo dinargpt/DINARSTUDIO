@@ -42,7 +42,7 @@ export default function ConfidentialitePage() {
           Politique de Confidentialité
         </h1>
         <p style={{ fontSize: 13, color: 'rgba(240,240,255,0.35)' }}>
-          Dernière mise à jour : Mai 2025 · DinarStudio
+          Dernière mise à jour : Mai 2026 · DinarStudio
         </p>
       </div>
 

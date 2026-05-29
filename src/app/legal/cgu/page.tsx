@@ -15,7 +15,7 @@ const SECTIONS = [
   },
   {
     title: '4. Tarifs et paiement',
-    content: "Les tarifs sont affichés en dinars algériens (DZD) sur la page /pricing. Le paiement s'effectue via CIB, Edahabia ou Chargily Pay. Les crédits sont non remboursables une fois utilisés. DinarStudio se réserve le droit de modifier ses tarifs avec un préavis de 30 jours.",
+    content: "Les tarifs sont affichés en dinars algériens (DZD) sur la page /tarifs. Le paiement s'effectue par virement CIB ou Edahabia, avec activation manuelle sous 24h via WhatsApp. Les crédits non utilisés n'expirent pas. DinarStudio se réserve le droit de modifier ses tarifs avec un préavis de 30 jours.",
   },
   {
     title: '5. Propriété intellectuelle',
@@ -42,7 +42,7 @@ export default function CGUPage() {
           Conditions Générales d&apos;Utilisation
         </h1>
         <p style={{ fontSize: 13, color: 'rgba(240,240,255,0.35)' }}>
-          Dernière mise à jour : Mai 2025 · DinarStudio
+          Dernière mise à jour : Mai 2026 · DinarStudio
         </p>
       </div>
 
