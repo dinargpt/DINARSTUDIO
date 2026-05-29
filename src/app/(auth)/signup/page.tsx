@@ -3,7 +3,7 @@
 import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
-import { PLANS } from '@/lib/constants';
+import { PLANS_V2 } from '@/config/credit-costs';
 import {
   Eye, EyeOff, Loader2, Check, Star,
   Mail, ArrowRight, Zap, CheckCircle2, RefreshCw,
@@ -86,7 +86,7 @@ export default function SignupPage() {
       }
 
       // Toujours afficher le succès si pas d'erreur
-      const plan = PLANS.find(p => p.id === selectedPlan);
+      const plan = PLANS_V2.find(p => p.id === selectedPlan);
       sendEmails({ prenom, nom, email, planName: plan?.name ?? selectedPlan }).catch(console.error);
       setSuccess(true);
     } catch {
@@ -99,7 +99,7 @@ export default function SignupPage() {
   const handleResend = async () => {
     setResending(true);
     try {
-      const plan = PLANS.find(p => p.id === selectedPlan);
+      const plan = PLANS_V2.find(p => p.id === selectedPlan);
       await sendEmails({ prenom, nom, email, planName: plan?.name ?? selectedPlan });
       toast.success('Email renvoyé !');
     } catch {
@@ -111,7 +111,7 @@ export default function SignupPage() {
 
   /* ── Success state ──────────────────────────────── */
   if (success) {
-    const planLabel = PLANS.find(p => p.id === selectedPlan)?.name ?? selectedPlan;
+    const planLabel = PLANS_V2.find(p => p.id === selectedPlan)?.name ?? selectedPlan;
     return (
       <div style={{
         position: 'fixed', inset: 0, zIndex: 100, background: '#050508',
@@ -362,7 +362,7 @@ export default function SignupPage() {
             <div>
               <label style={{ ...LABEL_STYLE, marginBottom: 10 }}>Choisissez votre plan</label>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                {PLANS.map(plan => (
+                {PLANS_V2.map(plan => (
                   <button
                     key={plan.id} type="button" onClick={() => setSelectedPlan(plan.id)}
                     style={{
@@ -394,9 +394,9 @@ export default function SignupPage() {
                     </div>
                     <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: selectedPlan === plan.id ? '#A855F7' : 'var(--text-dim)', fontFamily: 'var(--font-mono)' }}>
                       {plan.price.toLocaleString('fr-DZ')}
-                      <span style={{ fontSize: 11, fontWeight: 400, color: 'var(--text-muted)', fontFamily: 'inherit' }}> DZD/mois</span>
+                      <span style={{ fontSize: 11, fontWeight: 400, color: 'var(--text-muted)', fontFamily: 'inherit' }}> DZD</span>
                     </p>
-                    <p style={{ margin: '3px 0 0', fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{plan.credits} crédits</p>
+                    <p style={{ margin: '3px 0 0', fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{plan.credits.toLocaleString('fr-DZ')} crédits</p>
                   </button>
                 ))}
               </div>
