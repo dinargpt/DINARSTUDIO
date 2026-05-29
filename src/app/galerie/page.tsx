@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { PublicHeader } from '@/components/public-header';
 import { ShowcaseGrid } from '@/components/showcase-grid';
-import { Zap, Film, MessageCircle, ArrowRight, Sparkles } from 'lucide-react';
+import { Zap, Film, MessageCircle, ArrowRight, Sparkles, Wand2 } from 'lucide-react';
 
 const STATS = [
-  { value: '7',       label: 'Vidéos de démo',     color: '#A855F7' },
-  { value: 'Kling',   label: 'Moteur IA',           color: '#E879F9' },
+  { value: '7+',      label: 'Créations de démo',   color: '#A855F7' },
+  { value: 'Kling+Flux', label: 'Moteurs IA',        color: '#E879F9' },
   { value: '< 60s',   label: 'Temps de rendu',      color: '#34d399' },
-  { value: '9:16',    label: 'Format vertical',     color: '#818CF8' },
+  { value: 'Vidéo & Photo', label: 'Types de contenu', color: '#818CF8' },
 ];
 
 export default function GaleriePage() {
@@ -32,8 +32,8 @@ export default function GaleriePage() {
 
             {/* Badge */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '4px 16px', borderRadius: 99, background: 'rgba(124,58,237,0.1)', border: '1px solid rgba(124,58,237,0.25)', marginBottom: 28 }}>
-              <Film style={{ width: 12, height: 12, color: '#A855F7' }} />
-              <span style={{ fontSize: 11, fontWeight: 700, color: '#A855F7', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Galerie IA</span>
+              <Sparkles style={{ width: 12, height: 12, color: '#A855F7' }} />
+              <span style={{ fontSize: 11, fontWeight: 700, color: '#A855F7', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Galerie IA — Vidéos & Photos</span>
             </div>
 
             <h1 style={{ fontSize: 'clamp(28px, 5vw, 48px)', fontWeight: 700, color: '#f0f0ff', letterSpacing: '-0.03em', lineHeight: 1.15, marginBottom: 20 }}>
@@ -43,38 +43,33 @@ export default function GaleriePage() {
               </span>
             </h1>
 
-            <p style={{ fontSize: 16, color: 'rgba(240,240,255,0.45)', maxWidth: 480, margin: '0 auto 36px', lineHeight: 1.7 }}>
-              Vidéos générées par IA à partir d&apos;un simple prompt en français.
-              Chaque création prend moins d&apos;une minute.
+            <p style={{ fontSize: 16, color: 'rgba(240,240,255,0.45)', maxWidth: 520, margin: '0 auto 36px', lineHeight: 1.7 }}>
+              Vidéos et photos générées par IA à partir d&apos;un simple prompt.
+              Chaque création prend moins d&apos;une minute, payée en Dinars algériens.
             </p>
 
-            <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link
-                href="/signup"
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 8,
-                  padding: '11px 24px', borderRadius: 12,
-                  background: 'linear-gradient(135deg,#7C3AED,#A855F7)',
-                  color: '#fff', fontWeight: 700, fontSize: 14,
-                  textDecoration: 'none',
-                  boxShadow: '0 0 28px rgba(124,58,237,0.4)',
-                }}
-              >
-                <Zap style={{ width: 15, height: 15 }} fill="currentColor" />
-                Créer ma vidéo
-              </Link>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+              <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+                <Link
+                  href="/signup"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 24px', borderRadius: 12, background: 'linear-gradient(135deg,#7C3AED,#A855F7)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', boxShadow: '0 0 28px rgba(124,58,237,0.4)' }}
+                >
+                  <Zap style={{ width: 15, height: 15 }} fill="currentColor" />
+                  Générer une vidéo
+                </Link>
+                <Link
+                  href="/signup?redirect=photo"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 24px', borderRadius: 12, background: 'linear-gradient(135deg,#E879F9,#C084FC)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none', boxShadow: '0 0 24px rgba(232,121,249,0.35)' }}
+                >
+                  <Wand2 style={{ width: 15, height: 15 }} />
+                  Générer une photo
+                </Link>
+              </div>
               <Link
                 href="/tarifs"
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 8,
-                  padding: '11px 24px', borderRadius: 12,
-                  background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.2)',
-                  color: 'rgba(240,240,255,0.65)', fontWeight: 600, fontSize: 14,
-                  textDecoration: 'none',
-                }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'rgba(240,240,255,0.35)', textDecoration: 'none' }}
               >
-                Voir les tarifs
-                <ArrowRight style={{ width: 14, height: 14 }} />
+                Voir les tarifs <ArrowRight style={{ width: 13, height: 13 }} />
               </Link>
             </div>
           </div>
@@ -106,7 +101,7 @@ export default function GaleriePage() {
             </div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 12px', borderRadius: 99, background: 'rgba(168,85,247,0.08)', border: '1px solid rgba(168,85,247,0.15)' }}>
               <Sparkles style={{ width: 11, height: 11, color: '#A855F7' }} />
-              <span style={{ fontSize: 11, color: '#A855F7', fontWeight: 600 }}>Générés avec Kling v1.6</span>
+              <span style={{ fontSize: 11, color: '#A855F7', fontWeight: 600 }}>Kling v1.6 · Flux Dev & Pro</span>
             </div>
           </div>
 
@@ -133,7 +128,7 @@ export default function GaleriePage() {
                 </div>
 
                 <h2 style={{ fontSize: 'clamp(22px, 4vw, 32px)', fontWeight: 700, color: '#f0f0ff', letterSpacing: '-0.025em', marginBottom: 12, lineHeight: 1.25 }}>
-                  Votre prochaine vidéo virale{' '}
+                  Votre prochain visuel IA{' '}
                   <span style={{ background: 'linear-gradient(135deg,#A855F7,#E879F9)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                     commence ici
                   </span>
