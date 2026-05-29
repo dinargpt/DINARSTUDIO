@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { PublicHeader } from '@/components/public-header';
 import { Zap, Film, Image as ImageIcon, ArrowRight, Clock, CheckCircle2, MessageCircle } from 'lucide-react';
-import { PHOTO_COSTS, VIDEO_COSTS_PER_SECOND } from '@/config/credit-costs';
+import { PHOTO_COSTS, VIDEO_COSTS_PER_SECOND, IMAGE_TO_IMAGE_COSTS } from '@/config/credit-costs';
 
 /* ── Data ─────────────────────────────────────────────── */
 
@@ -106,6 +106,7 @@ const PHOTO_MODELS = [
     emoji: '🖼️',
     desc: 'Le meilleur rapport qualité/prix. Détails riches, couleurs fidèles, parfait pour la plupart des usages.',
     cost: PHOTO_COSTS['flux-dev'],
+    i2iCost: IMAGE_TO_IMAGE_COSTS['flux-dev'],
     available: true,
     highlights: ['Haute qualité', 'Rendu détaillé', 'Image-to-image inclus'],
     popular: true,
@@ -117,6 +118,7 @@ const PHOTO_MODELS = [
     emoji: '💎',
     desc: 'Qualité maximale pour usages professionnels. Photoréalisme, cohérence de texture et fidélité exceptionnelle.',
     cost: PHOTO_COSTS['flux-pro'],
+    i2iCost: IMAGE_TO_IMAGE_COSTS['flux-pro'],
     available: true,
     highlights: ['Qualité professionnelle', 'Photoréalisme', 'Image-to-image avancé'],
   },
@@ -364,9 +366,17 @@ export default function ModelesPage() {
                     ))}
                   </ul>
 
-                  <div style={{ paddingTop: 12, borderTop: `1px solid ${model.popular ? 'rgba(232,121,249,0.12)' : 'rgba(124,58,237,0.08)'}` }}>
-                    <CreditPill credits={model.cost} />
-                    <span style={{ fontSize: 11, color: 'rgba(240,240,255,0.3)', marginLeft: 8 }}>par image</span>
+                  <div style={{ paddingTop: 12, borderTop: `1px solid ${model.popular ? 'rgba(232,121,249,0.12)' : 'rgba(124,58,237,0.08)'}`, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <CreditPill credits={model.cost} />
+                      <span style={{ fontSize: 11, color: 'rgba(240,240,255,0.3)' }}>par image</span>
+                    </div>
+                    {'i2iCost' in model && (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <CreditPill credits={(model as typeof model & { i2iCost: number }).i2iCost} />
+                        <span style={{ fontSize: 11, color: 'rgba(240,240,255,0.3)' }}>image-to-image</span>
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
