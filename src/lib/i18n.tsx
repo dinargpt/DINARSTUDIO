@@ -57,7 +57,7 @@ const translations = {
 
     // Pricing
     pricing_title:         'Des tarifs accessibles en DZD',
-    pricing_subtitle:      'À partir de 990 DA/mois. Aucun engagement.',
+    pricing_subtitle:      'À partir de 990 DA. Aucun engagement.',
     pricing_payment_label: 'Moyens de paiement acceptés en Algérie',
     pricing_more:          'Voir tous les détails',
 
@@ -69,7 +69,7 @@ const translations = {
 
     // Footer
     footer_tagline:   '🇩🇿 Fait en Algérie',
-    footer_copyright: '© 2025 DinarStudio. Tous droits réservés. Fait en Algérie 🇩🇿',
+    footer_copyright: '© 2026 DinarStudio. Tous droits réservés. Fait en Algérie 🇩🇿',
     footer_prices:    'Tarifs',
     footer_models:    'Modèles',
     footer_cgu:       'CGU',
@@ -130,7 +130,7 @@ const translations = {
 
     // Pricing
     pricing_title:         'أسعار في متناول الجميع بالدينار',
-    pricing_subtitle:      'ابتداءً من 990 دج/شهر. بدون التزام.',
+    pricing_subtitle:      'ابتداءً من 990 دج. بدون التزام.',
     pricing_payment_label: 'وسائل الدفع المقبولة في الجزائر',
     pricing_more:          'عرض جميع التفاصيل',
 
@@ -142,7 +142,7 @@ const translations = {
 
     // Footer
     footer_tagline:   '🇩🇿 صُنع في الجزائر',
-    footer_copyright: '© 2025 DinarStudio. جميع الحقوق محفوظة. صُنع في الجزائر 🇩🇿',
+    footer_copyright: '© 2026 DinarStudio. جميع الحقوق محفوظة. صُنع في الجزائر 🇩🇿',
     footer_prices:    'الأسعار',
     footer_models:    'النماذج',
     footer_cgu:       'الشروط',
@@ -203,7 +203,7 @@ const translations = {
 
     // Pricing
     pricing_title:         'Affordable pricing in DZD',
-    pricing_subtitle:      'Starting from 990 DA/month. No commitment.',
+    pricing_subtitle:      'Starting from 990 DA. No commitment.',
     pricing_payment_label: 'Payment methods accepted in Algeria',
     pricing_more:          'View all details',
 
@@ -215,7 +215,7 @@ const translations = {
 
     // Footer
     footer_tagline:   '🇩🇿 Made in Algeria',
-    footer_copyright: '© 2025 DinarStudio. All rights reserved. Made in Algeria 🇩🇿',
+    footer_copyright: '© 2026 DinarStudio. All rights reserved. Made in Algeria 🇩🇿',
     footer_prices:    'Pricing',
     footer_models:    'Models',
     footer_cgu:       'Terms',
