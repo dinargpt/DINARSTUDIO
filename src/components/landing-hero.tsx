@@ -193,31 +193,49 @@ export function LandingHero() {
 
         {/* CTAs */}
         <div
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          className="flex flex-col items-center gap-3"
           style={{ animation: 'fade-up 0.6s 0.3s cubic-bezier(0.16,1,0.3,1) both' }}
         >
-          <Link
-            href="/signup"
-            className="inline-flex items-center gap-2.5 rounded-xl px-9 py-4 text-base font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98]"
-            style={{
-              background: 'linear-gradient(135deg, #7C3AED 0%, #A855F7 50%, #E879F9 100%)',
-              backgroundSize: '200% auto',
-              animation: 'shimmerBtn 3s linear infinite',
-              boxShadow: '0 0 35px rgba(168,85,247,0.45), 0 4px 24px rgba(0,0,0,0.5)',
-            }}
-          >
-            <Zap className="w-5 h-5" fill="currentColor" />
-            {t('hero_cta_primary')}
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          {/* Ligne 1 : deux boutons primaires */}
+          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+            <Link
+              href="/signup"
+              className="inline-flex items-center gap-2.5 rounded-xl px-8 py-4 text-base font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98]"
+              style={{
+                background: 'linear-gradient(135deg, #7C3AED 0%, #A855F7 50%, #E879F9 100%)',
+                backgroundSize: '200% auto',
+                animation: 'shimmerBtn 3s linear infinite',
+                boxShadow: '0 0 35px rgba(168,85,247,0.45), 0 4px 24px rgba(0,0,0,0.5)',
+              }}
+            >
+              <Zap className="w-5 h-5" fill="currentColor" />
+              {t('hero_cta_video')}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/signup?redirect=photo"
+              className="inline-flex items-center gap-2.5 rounded-xl px-8 py-4 text-base font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98]"
+              style={{
+                background: 'linear-gradient(135deg, #E879F9 0%, #C084FC 50%, #818CF8 100%)',
+                backgroundSize: '200% auto',
+                boxShadow: '0 0 28px rgba(232,121,249,0.4), 0 4px 24px rgba(0,0,0,0.4)',
+              }}
+            >
+              <Wand2 className="w-5 h-5" />
+              {t('hero_cta_photo')}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          {/* Ligne 2 : lien texte tarifs */}
           <Link
             href="/tarifs"
-            className="inline-flex items-center gap-2 rounded-xl px-8 py-4 text-base font-medium transition-all hover:scale-[1.02]"
-            style={{ border: '1px solid rgba(168,85,247,0.22)', background: 'rgba(168,85,247,0.06)', color: 'var(--text-dim)', backdropFilter: 'blur(8px)' }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(168,85,247,0.13)'; e.currentTarget.style.borderColor = 'rgba(168,85,247,0.4)'; e.currentTarget.style.color = 'var(--text)'; }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(168,85,247,0.06)'; e.currentTarget.style.borderColor = 'rgba(168,85,247,0.22)'; e.currentTarget.style.color = 'var(--text-dim)'; }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
+            style={{ color: 'rgba(240,240,255,0.35)' }}
+            onMouseEnter={e => { e.currentTarget.style.color = 'rgba(240,240,255,0.7)'; }}
+            onMouseLeave={e => { e.currentTarget.style.color = 'rgba(240,240,255,0.35)'; }}
           >
             {t('hero_cta_secondary')}
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 

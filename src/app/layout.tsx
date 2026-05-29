@@ -20,15 +20,16 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default:  'DinarStudio — Génération Vidéo IA Algérie | Payez en Dinars',
+    default:  'DinarStudio — Génération Vidéo & Photo IA Algérie | Paie en DZD',
     template: '%s | DinarStudio',
   },
   description:
-    "Créez des vidéos professionnelles par IA en quelques secondes. Payez en dinars algériens (DZD). Kling 3.0, Veo 3, Sora 2. La première plateforme vidéo IA conçue pour les créateurs, marques et agences d'Algérie.",
+    "Crée des vidéos et photos professionnelles par IA en quelques secondes. Paiement en Dinars algériens. La plateforme créative IA pensée pour l'Algérie.",
   keywords: [
-    'vidéo IA Algérie', 'génération vidéo intelligence artificielle', 'DinarStudio',
-    'Kling IA', 'créateur contenu algérien', 'paiement dinar algérien', 'DZD',
-    'vidéo IA pas cher', 'créer vidéo IA', 'agence digitale Algérie',
+    'vidéo IA Algérie', 'photo IA Algérie', 'génération vidéo intelligence artificielle',
+    'génération photo IA', 'DinarStudio', 'Kling IA', 'Flux IA',
+    'créateur contenu algérien', 'paiement dinar algérien', 'DZD',
+    'vidéo IA pas cher', 'créer vidéo IA', 'créer photo IA', 'agence digitale Algérie',
     'TikTok Reels IA', 'publicité vidéo IA', 'Oran Alger Sétif créateurs',
   ],
   authors:    [{ name: 'DinarStudio' }],
@@ -37,16 +38,16 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://dinarstudio.vercel.app'),
   alternates: { canonical: '/' },
   openGraph: {
-    title:       'DinarStudio — Génération Vidéo IA | Payez en Dinars Algériens',
-    description: "La première plateforme de génération vidéo IA pour les créateurs algériens. Kling 3.0, paiement en DZD, résultats en 2 minutes.",
+    title:       'DinarStudio — Génération Vidéo & Photo IA | Paie en Dinars Algériens',
+    description: "Crée des vidéos et photos professionnelles par IA en quelques secondes. Paiement en Dinars algériens. La plateforme créative IA pensée pour l'Algérie.",
     type:        'website',
     locale:      'fr_DZ',
     siteName:    'DinarStudio',
   },
   twitter: {
     card:        'summary_large_image',
-    title:       'DinarStudio — Génération Vidéo IA Algérie',
-    description: 'Créez des vidéos IA pro en payant en dinars algériens.',
+    title:       'DinarStudio — Génération Vidéo & Photo IA Algérie',
+    description: 'Crée des vidéos et photos IA pro en payant en dinars algériens.',
     creator:     '@dinarstudio',
   },
   robots: {
@@ -67,7 +68,7 @@ export default function RootLayout({
     name: 'DinarStudio',
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Web',
-    description: "Plateforme de génération vidéo par IA pour les créateurs algériens. Payez en dinars algériens.",
+    description: "Plateforme de génération vidéo et photo par IA pour les créateurs algériens. Payez en dinars algériens.",
     url: 'https://dinarstudio.vercel.app',
     offers: { '@type': 'AggregateOffer', priceCurrency: 'DZD', lowPrice: '990', highPrice: '7990' },
     audience: { '@type': 'Audience', geographicArea: { '@type': 'Country', name: 'Algeria' } },
