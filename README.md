@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DinarStudio
 
-## Getting Started
+**AI image and video generation, paid in Algerian dinars, with no subscription.**
 
-First, run the development server:
+DinarStudio is an AI creative studio for Algerian creators, marketers and small businesses. Users generate and edit images and short videos with leading generative models, and pay per creation in dinars.
+
+🌐 Live: [dinarstudio.com](https://dinarstudio.com)
+
+## The problem
+
+Generative AI tools are priced in dollars and sold as monthly subscriptions paid by foreign card. Algerian creators who only need a few visuals a month have no simple way to use them.
+
+## What DinarStudio does
+
+- **Text to image** with Flux models (Schnell, Dev, Pro, Ultra)
+- **Image to image** editing from an uploaded photo
+- **Text and image to video** with Kling, Veo and Seedance
+- **Pay as you go** in dinars: no subscription, no foreign card
+- **Gallery, model pages and guides** to help beginners get good results
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Front end | Next.js 15, React 19, Tailwind CSS, shadcn/ui, Framer Motion |
+| Back end | Next.js API routes on Vercel, webhooks |
+| AI | fal.ai (Flux, Kling, Veo, Seedance) |
+| Data & auth | Supabase (Postgres, Auth, Storage) |
+| Email | Resend, EmailJS |
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local   # add your own keys
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## About
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Built by **Adil Amroune**, marketing director in medical diagnostics (Algeria / France), with [Claude](https://claude.ai) and Claude Code.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[LinkedIn](https://www.linkedin.com/in/adil-amroune-15874a183)
